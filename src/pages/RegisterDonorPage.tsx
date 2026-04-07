@@ -76,9 +76,9 @@ const RegisterDonorPage: React.FC = () => {
         const response = await apiService.registerDonor(submissionData);
         
         if (response.success) {
-          // Store token and redirect immediately
+          // Store token but stay on success page
           apiService.setToken(response.data.token);
-          navigate('/profile');
+          // Success message will be shown below
         } else {
           // Handle server validation errors
           if (response.errors) {
@@ -162,27 +162,36 @@ const RegisterDonorPage: React.FC = () => {
           </div>
           <h2 className="text-2xl font-bold text-green-800 mb-2">Registration Successful!</h2>
           <p className="text-green-600 mb-6">Thank you for registering as a blood donor. You're helping save lives!</p>
-          <button
-            onClick={() => setIsSubmitted(false)}
-            className="bg-red-600 hover:bg-red-700 text-white font-medium py-2 px-6 rounded-lg transition-colors"
-          >
-            Register Another Donor
-          </button>
+          <div className="flex flex-col sm:flex-row gap-4 justify-center">
+            <button
+              onClick={() => setIsSubmitted(false)}
+              className="bg-red-600 hover:bg-red-700 text-white font-medium py-2 px-6 rounded-lg transition-colors"
+            >
+              Register Another Donor
+            </button>
+            <Link
+              to="/profile"
+              className="bg-gray-600 hover:bg-gray-700 text-white font-medium py-2 px-6 rounded-lg transition-colors text-center"
+            >
+              Go to Profile
+            </Link>
+          </div>
         </div>
       </div>
     );
   }
 
   return (
-    <div className="min-h-screen bg-gray-50 py-8 px-4">
-      <div className="max-w-2xl mx-auto bg-white rounded-xl shadow-lg p-6 sm:p-8">
-        {/* Page Title */}
-        <div className="text-center mb-8">
-          <h1 className="text-3xl font-bold text-gray-900 mb-2">Register as a Donor</h1>
-          <p className="text-gray-600">Help save lives by becoming a blood donor</p>
-        </div>
+    <div className="flex-grow bg-gray-50 flex items-center justify-center px-4 py-8 sm:py-12">
+      <div className="w-full max-w-2xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="bg-white rounded-xl shadow-lg p-6 sm:p-8">
+          {/* Page Title */}
+          <div className="text-center mb-8">
+            <h1 className="text-3xl font-bold text-gray-900 mb-2">Register as a Donor</h1>
+            <p className="text-gray-600">Help save lives by becoming a blood donor</p>
+          </div>
 
-        <form onSubmit={handleSubmit} className="space-y-6">
+          <form onSubmit={handleSubmit} className="space-y-6">
           {/* Personal Information */}
           <div className="space-y-4">
             <h3 className="text-lg font-semibold text-gray-800 mb-4">Personal Information</h3>
@@ -470,6 +479,7 @@ const RegisterDonorPage: React.FC = () => {
             </button>
           </div>
         </form>
+        </div>
       </div>
     </div>
   );

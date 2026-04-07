@@ -7,6 +7,7 @@ import SignInPage from './pages/SignInPage';
 import RegisterDonorPage from './pages/RegisterDonorPage';
 import FindDonorPage from './pages/FindDonorPage';
 import DonorProfilePage from './pages/DonorProfilePage';
+import AboutPage from './pages/AboutPage';
 import EligibilityPage from './pages/EligibilityPage';
 import CompatibilityPage from './pages/CompatibilityPage';
 
@@ -18,6 +19,7 @@ const App: React.FC = () => {
         <main className="flex-grow">
           <Routes>
             <Route path="/" element={<HomePage />} />
+            <Route path="/about" element={<AboutPage />} />
             <Route path="/signin" element={<SignInPage />} />
             <Route path="/register-donor" element={<RegisterDonorPage />} />
             <Route path="/find-donor" element={<FindDonorPage />} />
