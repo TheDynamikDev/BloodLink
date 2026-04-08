@@ -118,7 +118,7 @@ const SignInPage: React.FC = () => {
                 className={`w-full px-4 py-3 border rounded-lg focus:ring-2 focus:ring-red-500 focus:border-red-500 transition-colors ${
                   errors.email ? 'border-red-500' : 'border-gray-300'
                 }`}
-                placeholder="bloodlink@gmail.com)"
+                placeholder="bloodlink@gmail.com"
                 disabled={isLoading}
               />
               {errors.email && (
@@ -140,7 +140,7 @@ const SignInPage: React.FC = () => {
                 className={`w-full px-4 py-3 border rounded-lg focus:ring-2 focus:ring-red-500 focus:border-red-500 transition-colors ${
                   errors.password ? 'border-red-500' : 'border-gray-300'
                 }`}
-                placeholder="Enter your password (min 6 chars, uppercase, lowercase, number)"
+                placeholder="Enter Your Password"
                 disabled={isLoading}
               />
               {errors.password && (
@@ -185,7 +185,7 @@ const SignInPage: React.FC = () => {
         {/* Footer Note */}
         <div className="mt-6 text-center">
           <p className="text-xs text-gray-500">
-            By signing in, you agree to our Terms of Service and Privacy Policy
+            By signing in, you agree to our Terms of Service and Privacy Policy.
           </p>
         </div>
       </div>

@@ -27,8 +27,7 @@ router.post('/register', [
   body('state').trim().notEmpty().withMessage('State is required'),
   body('pinCode').matches(/^\d{6}$/).withMessage('Pin code must be exactly 6 digits'),
   body('bloodGroup').isIn(['A+', 'A-', 'B+', 'B-', 'AB+', 'AB-', 'O+', 'O-']).withMessage('Please select a valid blood group'),
-  body('lastDonationDate').isISO8601().withMessage('Please provide a valid date'),
-  body('emergencyContactPerson').trim().notEmpty().withMessage('Emergency contact person is required'),
+    body('emergencyContactPerson').trim().notEmpty().withMessage('Emergency contact person is required'),
   body('emergencyContactNumber').matches(/^[6-9]\d{9}$/).withMessage('Emergency contact number must be exactly 10 digits starting with 6, 7, 8, or 9'),
   body('password').isLength({ min: 6 }).withMessage('Password must be at least 6 characters')
 ], async (req, res) => {
@@ -53,7 +52,6 @@ router.post('/register', [
       state,
       pinCode,
       bloodGroup,
-      lastDonationDate,
       emergencyContactPerson,
       emergencyContactNumber,
       password
@@ -90,7 +88,6 @@ router.post('/register', [
       state,
       pinCode,
       bloodGroup,
-      lastDonationDate: new Date(lastDonationDate),
       emergencyContactPerson,
       emergencyContactNumber,
       password

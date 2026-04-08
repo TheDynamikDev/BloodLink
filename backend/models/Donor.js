@@ -61,7 +61,7 @@ const donorSchema = new mongoose.Schema({
   },
   lastDonationDate: {
     type: Date,
-    required: [true, 'Last donation date is required']
+    default: null
   },
 
   // Emergency Contact

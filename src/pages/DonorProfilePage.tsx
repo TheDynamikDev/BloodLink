@@ -13,7 +13,6 @@ interface DonorProfile {
   state: string;
   pinCode: string;
   bloodGroup: string;
-  lastDonationDate: string;
   emergencyContactPerson: string;
   emergencyContactNumber: string;
   isAvailable: boolean;
@@ -131,7 +130,8 @@ const DonorProfilePage: React.FC = () => {
     navigate('/');
   };
 
-  const formatDate = (dateString: string) => {
+  const formatDate = (dateString: string | null) => {
+    if (!dateString) return 'Not available';
     const date = new Date(dateString);
     return date.toLocaleDateString('en-US', {
       year: 'numeric',
@@ -424,16 +424,7 @@ const DonorProfilePage: React.FC = () => {
                   <p className="text-xs text-gray-500 mt-1">Blood group cannot be changed</p>
                 </div>
 
-                <div>
-                  <label className="block text-sm font-medium text-gray-700 mb-1">Last Donation Date</label>
-                  <input
-                    type="text"
-                    value={formatDate(profile.lastDonationDate)}
-                    disabled
-                    className="w-full px-4 py-2 border border-gray-200 rounded-lg bg-gray-50 text-gray-500"
-                  />
-                </div>
-              </div>
+                              </div>
             </div>
 
             {/* Emergency Contact */}

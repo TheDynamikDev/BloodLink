@@ -18,7 +18,7 @@ const Footer: React.FC = () => {
 
           {/* Copyright - Right Side */}
           <div className="text-gray-400 text-sm">
-            @2026 Asterisk* InfoTech. All rights reserved.
+            @2026 BloodLink.All Rights Reserved.
           </div>
         </div>
       </div>

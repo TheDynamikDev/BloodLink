@@ -14,7 +14,6 @@ const RegisterDonorPage: React.FC = () => {
     state: '',
     pinCode: '',
     bloodGroup: '',
-    lastDonationDate: '',
     emergencyContactPerson: '',
     emergencyContactNumber: '',
     password: ''
@@ -44,7 +43,6 @@ const RegisterDonorPage: React.FC = () => {
       newErrors.pinCode = 'Pin code must be exactly 6 digits';
     }
     if (!formData.bloodGroup) newErrors.bloodGroup = 'Blood group is required';
-    if (!formData.lastDonationDate) newErrors.lastDonationDate = 'Last donation date is required';
     if (!formData.emergencyContactPerson.trim()) newErrors.emergencyContactPerson = 'Emergency contact person is required';
     if (!formData.emergencyContactNumber.trim()) {
       newErrors.emergencyContactNumber = 'Emergency contact number is required';
@@ -142,7 +140,6 @@ const RegisterDonorPage: React.FC = () => {
       state: '',
       pinCode: '',
       bloodGroup: '',
-      lastDonationDate: '',
       emergencyContactPerson: '',
       emergencyContactNumber: '',
       password: ''
@@ -382,22 +379,6 @@ const RegisterDonorPage: React.FC = () => {
               {errors.bloodGroup && <p className="mt-1 text-sm text-red-600">{errors.bloodGroup}</p>}
             </div>
 
-            <div>
-              <label htmlFor="lastDonationDate" className="block text-sm font-medium text-gray-700 mb-2">
-                Last Donation Date *
-              </label>
-              <input
-                type="date"
-                id="lastDonationDate"
-                name="lastDonationDate"
-                value={formData.lastDonationDate}
-                onChange={handleInputChange}
-                className={`w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-red-500 focus:border-red-500 transition-colors ${
-                  errors.lastDonationDate ? 'border-red-500' : 'border-gray-300'
-                }`}
-              />
-              {errors.lastDonationDate && <p className="mt-1 text-sm text-red-600">{errors.lastDonationDate}</p>}
-            </div>
           </div>
 
           {/* Emergency Contact */}
